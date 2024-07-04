@@ -1,5 +1,5 @@
-Here you will see step by step how to get Nerfstudio running, collect data, use it to train a Gaussian Splat, and export it as a 3D Mesh.
-# Nerfstudio
+Here you will see step by step how to get `Nerfstudio` running, collect data, use it to train a Gaussian Splat, and export it as a 3D Mesh.
+# Gaussian generation with NerfStudio
 ## Prerequisites
 - Docker
 - Cuda >= 11.8 (Tested with Cuda 12.3)
@@ -72,7 +72,7 @@ Here you will see step by step how to get Nerfstudio running, collect data, use 
  5. If you want to compress it, you can use [this website](https://projects.markkellogg.org/threejs/demo_gaussian_splats_3d.php) that converts it into a `.ksplat`, or [this website](https://splat-converter.glitch.me/) (you can upload after selecting a compression value) that gives you back a `.splat`, which is more widely accepted. 
 <img src="./media/images/gaussian-output.png" alt="SuGaR Output" width="500">
 
-## Gaussian to 3D
+# Gaussian to 3D
 For now, we recommend to create 3D Meshes using nerf instead of gaussian, as the process is much easier, it can be directly made from NerfStudio, and the results are also good.
 To generate a mesh from a gaussian, you can use:
 - [**DN-Splatter**](https://github.com/maturk/dn-splatter): For us it didn't worked well with big Gaussian models, but we also didn't try many different configurations. Here the steps we took:
@@ -95,7 +95,7 @@ To generate a mesh from a gaussian, you can use:
 	  `python3.9 train.py -s {output_dir_path} -c {output_dir_path}/out/ -r sdf`
 	<img src="./media/images/SuGaR-output.png" alt="SuGaR Output" width="500">
 
-## Interesting projects
+# Interesting projects
 - [In this gallery](https://lumalabs.ai/featured) you can find some nice examples of Gaussians, to see what is possible
 - [video splat](https://github.com/antimatter15/splaTV): an animated splat
 - [This project](https://github.com/antimatter15/splat) to implement a web viewer of Gaussian Splats
