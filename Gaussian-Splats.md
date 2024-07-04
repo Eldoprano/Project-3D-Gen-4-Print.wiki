@@ -70,6 +70,8 @@ Here you will see step by step how to get Nerfstudio running, collect data, use 
 		- you can also show Gaussian Splats with [Gradio!](https://www.gradio.app/docs/gradio/model3d)
 		- For easier download between server and PC I recommend using magic-wormhole
  5. If you want to compress it, you can use [this website](https://projects.markkellogg.org/threejs/demo_gaussian_splats_3d.php) that converts it into a `.ksplat`, or [this website](https://splat-converter.glitch.me/) (you can upload after selecting a compression value) that gives you back a `.splat`, which is more widely accepted. 
+<img src="./media/images/gaussian-output.png" alt="SuGaR Output" width="500">
+
 ## Gaussian to 3D
 For now, we recommend to create 3D Meshes using nerf instead of gaussian, as the process is much easier, it can be directly made from NerfStudio, and the results are also good.
 To generate a mesh from a gaussian, you can use:
@@ -82,6 +84,7 @@ To generate a mesh from a gaussian, you can use:
 	`ns-train dn-splatter coolermap --depth-mode mono --data ./`
 	- **Export Gaussian as mesh**
 	`gs-mesh dn --load-config outputs/unnamed/dn-splatter/{current_date}/config.yml`
+	<img src="./media/images/dn-splatter-output.png" alt="DN-Splatter Output" width="500">
 	
 - [**SuGaR**](https://github.com/Anttwo/SuGaR): This one worked much better with our big Gaussian models. The process is slow:
 	-  **Get Colmap data from images**
@@ -90,6 +93,7 @@ To generate a mesh from a gaussian, you can use:
 	  `python3.9 gaussian_splatting/train.py -s {output_dir_path} --iterations 7000 -m .{output_dir_path}/out/`
 	- **Get Gaussian as mesh**
 	  `python3.9 train.py -s {output_dir_path} -c {output_dir_path}/out/ -r sdf`
+	<img src="./media/images/SuGaR-output.png" alt="SuGaR Output" width="500">
 
 ## Interesting projects
 - [In this gallery](https://lumalabs.ai/featured) you can find some nice examples of Gaussians, to see what is possible
