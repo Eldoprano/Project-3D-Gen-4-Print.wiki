@@ -1,4 +1,4 @@
-Here I will show you step by step how to get Nerfstudio running, collect data, and use it to train a Gaussian Splat
+Here you will see step by step how to get Nerfstudio running, collect data, use it to train a Gaussian Splat, and export it as a 3D Mesh.
 # Nerfstudio
 ## Prerequisites
 - Docker
@@ -70,3 +70,28 @@ Here I will show you step by step how to get Nerfstudio running, collect data, a
 		- you can also show Gaussian Splats with [Gradio!](https://www.gradio.app/docs/gradio/model3d)
 		- For easier download between server and PC I recommend using magic-wormhole
  5. If you want to compress it, you can use [this website](https://projects.markkellogg.org/threejs/demo_gaussian_splats_3d.php) that converts it into a `.ksplat`, or [this website](https://splat-converter.glitch.me/) (you can upload after selecting a compression value) that gives you back a `.splat`, which is more widely accepted. 
+## Gaussian to 3D
+For now, we recommend to create 3D Meshes using nerf instead of gaussian, as the process is much easier, it can be directly made from NerfStudio, and the results are also good.
+To generate a mesh from a gaussian, you can use:
+- [**DN-Splatter**](https://github.com/maturk/dn-splatter): For us it didn't worked well with big Gaussian models, but we also didn't try many different configurations. Here the steps we took:
+	- **Get Colmap data from images**
+	`python /dn_splatter/scripts/convert_colmap.py --image-path {image_dir_path} --use-gpu`
+	- **Add depth info to colmap**
+	`python /dn_splatter/scripts/align_depth.py --data colmap/ --no-skip-colmap-to-depths --no-skip-mono-depth-creation`
+	- **Train Gaussian splat**
+	`ns-train dn-splatter coolermap --depth-mode mono --data ./`
+	- **Export Gaussian as mesh**
+	`gs-mesh dn --load-config outputs/unnamed/dn-splatter/{current_date}/config.yml`
+	
+- [**SuGaR**](https://github.com/Anttwo/SuGaR): This one worked much better with our big Gaussian models. The process is slow:
+	-  **Get Colmap data from images**
+	  `python3.9 gaussian_splatting/convert.py -s {output_dir_path}/input/{images_here}`
+	- **Train Gaussian splat**
+	  `python3.9 gaussian_splatting/train.py -s {output_dir_path} --iterations 7000 -m .{output_dir_path}/out/`
+	- **Get Gaussian as mesh**
+	  `python3.9 train.py -s {output_dir_path} -c {output_dir_path}/out/ -r sdf`
+
+## Interesting projects
+- [In this gallery](https://lumalabs.ai/featured) you can find some nice examples of Gaussians, to see what is possible
+- [video splat](https://github.com/antimatter15/splaTV): an animated splat
+- [This project](https://github.com/antimatter15/splat) to implement a web viewer of Gaussian Splats
